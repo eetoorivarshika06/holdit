@@ -14,8 +14,10 @@ import java.util.concurrent.TimeoutException;
 import com.holdit.dto.CreateHoldRequest;
 import com.holdit.dto.CreateItemRequest;
 import com.holdit.dto.ItemResponse;
+import com.holdit.dto.ItemInvariantResponse;
 import com.holdit.entity.HoldStatus;
 import com.holdit.service.InsufficientStockException;
+import com.holdit.service.InvariantService;
 import com.holdit.service.ItemService;
 import com.holdit.repository.HoldRepository;
 
@@ -29,10 +31,15 @@ public class ConcurrencyHarness {
 
 	private final ItemService itemService;
 	private final HoldRepository holdRepository;
+	private final InvariantService invariantService;
 
-	public ConcurrencyHarness(ItemService itemService, HoldRepository holdRepository) {
+	public ConcurrencyHarness(
+			ItemService itemService,
+			HoldRepository holdRepository,
+			InvariantService invariantService) {
 		this.itemService = itemService;
 		this.holdRepository = holdRepository;
+		this.invariantService = invariantService;
 	}
 
 	public Result runRound() throws InterruptedException, TimeoutException {
@@ -82,7 +89,16 @@ public class ConcurrencyHarness {
 
 			long actualActiveHoldQty = holdRepository.sumQtyByItemIdAndStatus(item.id(), HoldStatus.ACTIVE);
 			int oversold = Math.max(0, successfulHolds - TOTAL_STOCK);
-			return new Result(successfulHolds, rejectedHolds, errors, oversold, actualActiveHoldQty, errorMessages);
+			ItemInvariantResponse invariant = invariantService.checkItem(item.id());
+			return new Result(
+					item.id(),
+					successfulHolds,
+					rejectedHolds,
+					errors,
+					oversold,
+					actualActiveHoldQty,
+					errorMessages,
+					invariant);
 		} finally {
 			start.countDown();
 			executor.shutdownNow();
@@ -119,12 +135,14 @@ public class ConcurrencyHarness {
 	}
 
 	public record Result(
+			Long itemId,
 			int successfulHolds,
 			int rejectedHolds,
 			int errors,
 			int oversold,
 			long actualActiveHoldQty,
-			List<String> errorMessages) {
+			List<String> errorMessages,
+			ItemInvariantResponse invariant) {
 		public Result {
 			errorMessages = List.copyOf(errorMessages);
 		}

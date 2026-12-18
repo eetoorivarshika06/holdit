@@ -66,6 +66,24 @@ docker compose exec -T postgres psql -U holdit -d holdit -c "SELECT id, status, 
 docker compose exec -T postgres psql -U holdit -d holdit -c "SELECT item_id, type, qty, created_at FROM stock_events ORDER BY id DESC LIMIT 5;"
 ```
 
+## Stage 7: Invariant checks
+
+Check one item's stock and event/order consistency:
+
+```powershell
+Invoke-RestMethod http://localhost:8080/api/items/1/invariant
+```
+
+Check all items and receive an overall summary:
+
+```powershell
+Invoke-RestMethod http://localhost:8080/api/invariants
+```
+
+The item response reports rule violations separately from warnings. Past-due
+ACTIVE holds are warnings; they do not make `ok` false until the expiry worker
+processes them.
+
 ## Stage progress
 
 - [x] Stage 0 - Setup
@@ -75,7 +93,7 @@ docker compose exec -T postgres psql -U holdit -d holdit -c "SELECT item_id, typ
 - [x] Stage 4 - Strategy interface
 - [x] Stage 5 - Confirm purchase
 - [x] Stage 6 - Expiry worker
-- [ ] Stage 7 - Invariant checker
+- [x] Stage 7 - Invariant checker
 - [ ] Stage 8 - Benchmark
 - [ ] Stage 9 - Dashboard
 - [ ] Stage 10 - Ship
