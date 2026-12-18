@@ -52,7 +52,7 @@ From `backend/`:
 ## Stage progress
 
 - [x] Stage 0 - Setup
-- [ ] Stage 1 - Schema
+- [x] Stage 1 - Schema
 - [ ] Stage 2 - Naive hold
 - [ ] Stage 3 - Prove the bug
 - [ ] Stage 4 - Strategy interface
