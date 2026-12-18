@@ -53,7 +53,7 @@ From `backend/`:
 
 - [x] Stage 0 - Setup
 - [x] Stage 1 - Schema
-- [ ] Stage 2 - Naive hold
+- [x] Stage 2 - Naive hold
 - [ ] Stage 3 - Prove the bug
 - [ ] Stage 4 - Strategy interface
 - [ ] Stage 5 - Confirm purchase
