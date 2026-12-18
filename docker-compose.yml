@@ -15,5 +15,41 @@ services:
       timeout: 5s
       retries: 5
 
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-holdit}
+      POSTGRES_USER: ${POSTGRES_USER:-holdit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-holdit_local}
+      HOLDIT_RESERVATION_STRATEGY: ${HOLDIT_RESERVATION_STRATEGY:-PESSIMISTIC_LOCK}
+      HOLDIT_EXPIRY_ENABLED: ${HOLDIT_EXPIRY_ENABLED:-true}
+      HOLDIT_EXPIRY_INTERVAL_MS: ${HOLDIT_EXPIRY_INTERVAL_MS:-5000}
+      HOLDIT_SIMULATION_ENABLED: ${HOLDIT_SIMULATION_ENABLED:-false}
+      HOLDIT_CORS_ALLOWED_ORIGIN: ${HOLDIT_CORS_ALLOWED_ORIGIN:-http://localhost:5173}
+      HOLDIT_BENCHMARK_RESULTS_FILE: ${HOLDIT_BENCHMARK_RESULTS_FILE:-/app/docs/benchmark.json}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - ./docs:/app/docs:ro
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+
 volumes:
   postgres_data:
