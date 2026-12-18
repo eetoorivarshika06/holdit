@@ -1,4 +1,9 @@
+
 # HoldIt
+
+
+
+
 
 [![CI](https://github.com/eetoorivarshika06/holdit/actions/workflows/ci.yml/badge.svg)](https://github.com/eetoorivarshika06/holdit/actions/workflows/ci.yml)
 
@@ -43,6 +48,10 @@ Available stock is calculated from total stock minus ACTIVE and CONFIRMED hold
 quantities. It is not stored separately.
 
 ## Results
+**Key findings**
+- The naive strategy oversold 18 units at 200 threads and 31 at 500 threads (100 in stock, median of 5 runs). The invariant checker caught every case.
+- Row-level locking removed all oversells. On one hot item it cost roughly 85% of throughput, but with load spread over 20 items it matched naive (549 vs 511 requests/s).
+- My optimistic-versioning implementation performed worst: every hold bumps the item's version, so concurrent holds conflict and some buyers gave up after 20 retries.
 
 Measured on **2026-12-18**, using **Java 21.0.13.1**, **PostgreSQL 16 via
 Testcontainers**, and a **50-connection pool**. The machine was an **AMD Ryzen 7
