@@ -49,6 +49,23 @@ From `backend/`:
 .\mvnw.cmd test
 ```
 
+## Stage 6: Hold expiry
+
+Active holds are checked every 5 seconds by default. Change
+`holdit.expiry.interval-ms` to adjust the interval, or set
+`holdit.expiry.enabled=false` to turn off scheduled runs; the worker remains
+available to tests and other application code.
+
+To see an existing active hold expire in the local PostgreSQL container, mark
+the newest active hold as expired by time, then inspect its status and diary:
+
+```powershell
+docker compose exec -T postgres psql -U holdit -d holdit -c "UPDATE holds SET expires_at = NOW() - INTERVAL '1 second' WHERE id = (SELECT id FROM holds WHERE status = 'ACTIVE' ORDER BY id DESC LIMIT 1);"
+Start-Sleep -Seconds 6
+docker compose exec -T postgres psql -U holdit -d holdit -c "SELECT id, status, expires_at FROM holds ORDER BY id DESC LIMIT 5;"
+docker compose exec -T postgres psql -U holdit -d holdit -c "SELECT item_id, type, qty, created_at FROM stock_events ORDER BY id DESC LIMIT 5;"
+```
+
 ## Stage progress
 
 - [x] Stage 0 - Setup
@@ -57,7 +74,7 @@ From `backend/`:
 - [x] Stage 3 - Prove the bug
 - [x] Stage 4 - Strategy interface
 - [x] Stage 5 - Confirm purchase
-- [ ] Stage 6 - Expiry worker
+- [x] Stage 6 - Expiry worker
 - [ ] Stage 7 - Invariant checker
 - [ ] Stage 8 - Benchmark
 - [ ] Stage 9 - Dashboard

@@ -1,6 +1,6 @@
 package com.holdit.service;
 
-import java.time.Instant;
+import java.time.Clock;
 import java.util.Optional;
 
 import org.hibernate.exception.ConstraintViolationException;
@@ -27,14 +27,17 @@ public class HoldConfirmationService {
 	private final HoldRepository holdRepository;
 	private final OrderRepository orderRepository;
 	private final StockEventRepository stockEventRepository;
+	private final Clock clock;
 
 	public HoldConfirmationService(
 			HoldRepository holdRepository,
 			OrderRepository orderRepository,
-			StockEventRepository stockEventRepository) {
+			StockEventRepository stockEventRepository,
+			Clock clock) {
 		this.holdRepository = holdRepository;
 		this.orderRepository = orderRepository;
 		this.stockEventRepository = stockEventRepository;
+		this.clock = clock;
 	}
 
 	@Transactional
@@ -56,7 +59,7 @@ public class HoldConfirmationService {
 					"Hold " + holdId + " has already been confirmed with a different Idempotency-Key.");
 		}
 		if (hold.getStatus() == HoldStatus.EXPIRED
-				|| (hold.getStatus() == HoldStatus.ACTIVE && !hold.getExpiresAt().isAfter(Instant.now()))) {
+				|| (hold.getStatus() == HoldStatus.ACTIVE && !hold.getExpiresAt().isAfter(clock.instant()))) {
 			throw new HoldConfirmationConflictException("Hold " + holdId + " has expired and cannot be confirmed.");
 		}
 
