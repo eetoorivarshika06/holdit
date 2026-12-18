@@ -54,7 +54,7 @@ From `backend/`:
 - [x] Stage 0 - Setup
 - [x] Stage 1 - Schema
 - [x] Stage 2 - Naive hold
-- [ ] Stage 3 - Prove the bug
+- [x] Stage 3 - Prove the bug
 - [ ] Stage 4 - Strategy interface
 - [ ] Stage 5 - Confirm purchase
 - [ ] Stage 6 - Expiry worker
