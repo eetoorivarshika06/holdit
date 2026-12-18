@@ -29,9 +29,6 @@ flowchart LR
 The dashboard is a React single-page app served by Nginx in Docker. The API
 stores inventory, holds, orders, and the stock-event diary in PostgreSQL.
 
-> **Screenshot placeholder:** Add the inventory dashboard screenshot here.
->
-> **Screenshot placeholder:** Add the item detail and simulation screenshots here.
 
 ## Reservation strategies
 
