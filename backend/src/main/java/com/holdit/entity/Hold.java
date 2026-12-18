@@ -81,6 +81,10 @@ public class Hold {
 		return status;
 	}
 
+	public void setStatus(HoldStatus status) {
+		this.status = status;
+	}
+
 	public Instant getExpiresAt() {
 		return expiresAt;
 	}

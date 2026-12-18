@@ -5,13 +5,17 @@ import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.holdit.dto.ApiErrorResponse;
 import com.holdit.service.IdempotencyKeyConflictException;
+import com.holdit.service.HoldConfirmationConflictException;
+import com.holdit.service.HoldNotFoundException;
 import com.holdit.service.InsufficientStockException;
+import com.holdit.service.InvalidConfirmationRequestException;
 import com.holdit.service.ItemNotFoundException;
 import com.holdit.service.OptimisticRetryExhaustedException;
 
@@ -28,10 +32,32 @@ public class ApiExceptionHandler {
 		return error(HttpStatus.CONFLICT, exception.getMessage());
 	}
 
+	@ExceptionHandler(HoldConfirmationConflictException.class)
+	public ResponseEntity<ApiErrorResponse> handleHoldConfirmationConflict(
+			HoldConfirmationConflictException exception) {
+		return error(HttpStatus.CONFLICT, exception.getMessage());
+	}
+
 	@ExceptionHandler(OptimisticRetryExhaustedException.class)
 	public ResponseEntity<ApiErrorResponse> handleOptimisticRetryExhausted(
 			OptimisticRetryExhaustedException exception) {
 		return error(HttpStatus.SERVICE_UNAVAILABLE, exception.getMessage());
+	}
+
+	@ExceptionHandler(HoldNotFoundException.class)
+	public ResponseEntity<ApiErrorResponse> handleHoldNotFound(HoldNotFoundException exception) {
+		return error(HttpStatus.NOT_FOUND, exception.getMessage());
+	}
+
+	@ExceptionHandler(InvalidConfirmationRequestException.class)
+	public ResponseEntity<ApiErrorResponse> handleInvalidConfirmationRequest(
+			InvalidConfirmationRequestException exception) {
+		return error(HttpStatus.BAD_REQUEST, exception.getMessage());
+	}
+
+	@ExceptionHandler(MissingRequestHeaderException.class)
+	public ResponseEntity<ApiErrorResponse> handleMissingRequestHeader(MissingRequestHeaderException exception) {
+		return error(HttpStatus.BAD_REQUEST, exception.getHeaderName() + " header is required.");
 	}
 
 	@ExceptionHandler(ItemNotFoundException.class)

@@ -56,7 +56,7 @@ From `backend/`:
 - [x] Stage 2 - Naive hold
 - [x] Stage 3 - Prove the bug
 - [x] Stage 4 - Strategy interface
-- [ ] Stage 5 - Confirm purchase
+- [x] Stage 5 - Confirm purchase
 - [ ] Stage 6 - Expiry worker
 - [ ] Stage 7 - Invariant checker
 - [ ] Stage 8 - Benchmark
