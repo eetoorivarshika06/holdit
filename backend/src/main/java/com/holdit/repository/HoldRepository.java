@@ -9,6 +9,8 @@ import com.holdit.entity.HoldStatus;
 
 public interface HoldRepository extends JpaRepository<Hold, Long> {
 
+	boolean existsByIdempotencyKey(String idempotencyKey);
+
 	@Query("select coalesce(sum(hold.qty), 0) from Hold hold where hold.item.id = :itemId and hold.status = :status")
 	long sumQtyByItemIdAndStatus(@Param("itemId") Long itemId, @Param("status") HoldStatus status);
 }

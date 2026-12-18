@@ -11,6 +11,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "items")
@@ -25,6 +26,10 @@ public class Item {
 
 	@Column(name = "total_stock", nullable = false)
 	private int totalStock;
+
+	@Version
+	@Column(nullable = false)
+	private Long version;
 
 	@Generated(event = EventType.INSERT)
 	@Column(name = "created_at", nullable = false, insertable = false, updatable = false)
@@ -48,6 +53,10 @@ public class Item {
 
 	public int getTotalStock() {
 		return totalStock;
+	}
+
+	public Long getVersion() {
+		return version;
 	}
 
 	public Instant getCreatedAt() {

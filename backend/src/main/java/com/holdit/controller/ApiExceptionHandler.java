@@ -13,6 +13,7 @@ import com.holdit.dto.ApiErrorResponse;
 import com.holdit.service.IdempotencyKeyConflictException;
 import com.holdit.service.InsufficientStockException;
 import com.holdit.service.ItemNotFoundException;
+import com.holdit.service.OptimisticRetryExhaustedException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -25,6 +26,12 @@ public class ApiExceptionHandler {
 	@ExceptionHandler(IdempotencyKeyConflictException.class)
 	public ResponseEntity<ApiErrorResponse> handleIdempotencyConflict(IdempotencyKeyConflictException exception) {
 		return error(HttpStatus.CONFLICT, exception.getMessage());
+	}
+
+	@ExceptionHandler(OptimisticRetryExhaustedException.class)
+	public ResponseEntity<ApiErrorResponse> handleOptimisticRetryExhausted(
+			OptimisticRetryExhaustedException exception) {
+		return error(HttpStatus.SERVICE_UNAVAILABLE, exception.getMessage());
 	}
 
 	@ExceptionHandler(ItemNotFoundException.class)
