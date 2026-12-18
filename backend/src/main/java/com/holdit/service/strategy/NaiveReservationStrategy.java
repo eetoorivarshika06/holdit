@@ -1,6 +1,5 @@
 package com.holdit.service.strategy;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -10,7 +9,6 @@ import com.holdit.entity.Item;
 import com.holdit.service.ReservationSupport;
 
 @Component
-@ConditionalOnProperty(name = "holdit.reservation.strategy", havingValue = "NAIVE")
 public class NaiveReservationStrategy implements ReservationStrategy {
 
 	private final ReservationSupport reservationSupport;

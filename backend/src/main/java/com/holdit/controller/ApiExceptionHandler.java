@@ -18,6 +18,8 @@ import com.holdit.service.InsufficientStockException;
 import com.holdit.service.InvalidConfirmationRequestException;
 import com.holdit.service.ItemNotFoundException;
 import com.holdit.service.OptimisticRetryExhaustedException;
+import com.holdit.service.BenchmarkResultsReadException;
+import com.holdit.service.SimulationExecutionException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -63,6 +65,16 @@ public class ApiExceptionHandler {
 	@ExceptionHandler(ItemNotFoundException.class)
 	public ResponseEntity<ApiErrorResponse> handleItemNotFound(ItemNotFoundException exception) {
 		return error(HttpStatus.NOT_FOUND, exception.getMessage());
+	}
+
+	@ExceptionHandler(SimulationExecutionException.class)
+	public ResponseEntity<ApiErrorResponse> handleSimulationExecution(SimulationExecutionException exception) {
+		return error(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
+	}
+
+	@ExceptionHandler(BenchmarkResultsReadException.class)
+	public ResponseEntity<ApiErrorResponse> handleBenchmarkResultsRead(BenchmarkResultsReadException exception) {
+		return error(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
 	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)

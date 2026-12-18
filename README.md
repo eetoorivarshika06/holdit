@@ -84,6 +84,15 @@ The item response reports rule violations separately from warnings. Past-due
 ACTIVE holds are warnings; they do not make `ok` false until the expiry worker
 processes them.
 
+## Stage 8: Strategy benchmark
+
+From `backend/`, run the separate benchmark profile. It uses a throwaway
+PostgreSQL 16 Testcontainer and writes measured results to `docs/benchmark.md`.
+
+```powershell
+.\mvnw.cmd test -Pbenchmark
+```
+
 ## Stage progress
 
 - [x] Stage 0 - Setup
@@ -94,6 +103,6 @@ processes them.
 - [x] Stage 5 - Confirm purchase
 - [x] Stage 6 - Expiry worker
 - [x] Stage 7 - Invariant checker
-- [ ] Stage 8 - Benchmark
+- [x] Stage 8 - Benchmark
 - [ ] Stage 9 - Dashboard
 - [ ] Stage 10 - Ship

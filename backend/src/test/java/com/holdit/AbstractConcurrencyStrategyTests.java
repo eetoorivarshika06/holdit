@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.holdit.dto.CreateHoldRequest;
 import com.holdit.dto.CreateItemRequest;
 import com.holdit.dto.ItemResponse;
+import com.holdit.service.ConcurrencyHarness;
 import com.holdit.service.InvariantService;
 import com.holdit.repository.HoldRepository;
 import com.holdit.service.IdempotencyKeyConflictException;
@@ -34,8 +35,10 @@ abstract class AbstractConcurrencyStrategyTests extends PostgresIntegrationTest 
 	@Autowired
 	private InvariantService invariantService;
 
+	@Autowired
+	private ConcurrencyHarness harness;
+
 	protected void runFiveRounds(String strategyName, boolean assertSafe) throws Exception {
-		ConcurrencyHarness harness = new ConcurrencyHarness(itemService, holdRepository, invariantService);
 		int totalOversold = 0;
 		boolean naiveOversellDetected = false;
 

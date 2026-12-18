@@ -25,6 +25,10 @@ public interface HoldRepository extends JpaRepository<Hold, Long> {
 	@Query("select coalesce(sum(hold.qty), 0) from Hold hold where hold.item.id = :itemId and hold.status = :status")
 	long sumQtyByItemIdAndStatus(@Param("itemId") Long itemId, @Param("status") HoldStatus status);
 
+	List<Hold> findTop50ByItem_IdOrderByCreatedAtDescIdDesc(Long itemId);
+
+	List<Hold> findTop50ByItem_IdAndStatusOrderByCreatedAtDescIdDesc(Long itemId, HoldStatus status);
+
 	@Query(value = """
 			SELECT *
 			FROM holds

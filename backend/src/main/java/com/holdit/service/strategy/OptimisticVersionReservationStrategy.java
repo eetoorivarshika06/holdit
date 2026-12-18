@@ -5,7 +5,6 @@ import jakarta.persistence.LockModeType;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.PersistenceContext;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -20,7 +19,6 @@ import com.holdit.service.OptimisticRetryExhaustedException;
 import com.holdit.service.ReservationSupport;
 
 @Component
-@ConditionalOnProperty(name = "holdit.reservation.strategy", havingValue = "OPTIMISTIC_VERSION")
 public class OptimisticVersionReservationStrategy implements ReservationStrategy {
 
 	private static final int MAX_ATTEMPTS = 20;
